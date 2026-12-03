@@ -8,8 +8,9 @@ const btn = 'font-mono text-[10px] tracking-wider border rounded px-2 py-1 trans
 /**
  * /account — API-key management for logged-in users (the backend at
  * /api/v1/keys existed for a while with curl as the only client; the survey
- * called that out). Keys are OPTIONAL — the public API stays keyless — and
- * exist for usage tracking and future higher-throughput tiers. The raw key is
+ * called that out). Keys are RECOMMENDED, not required — the public API stays
+ * keyless — and exist so the people building on it are identifiable and get a
+ * usage view. The raw key is
  * shown exactly once, matching the server's storage model (hash only).
  */
 export default function AccountPage() {
@@ -85,10 +86,16 @@ export default function AccountPage() {
       </div>
 
       <p className="text-[12px] text-neutral-500 leading-relaxed max-w-2xl mb-6">
-        Keys are optional — the public API works without one. A key identifies your
-        requests (send it as <code className="font-mono text-[11px]">X-Api-Key</code> or{' '}
-        <code className="font-mono text-[11px]">Authorization: Bearer</code>) and gives you the
-        usage view below. Up to 5 active keys; revoking is immediate.
+        The public API works without a key — but if you build something on Obsyd, please
+        use one. It is free and takes 30 seconds. A key identifies your requests (send it
+        as <code className="font-mono text-[11px]">X-Api-Key</code> or{' '}
+        <code className="font-mono text-[11px]">Authorization: Bearer</code>), gives you the
+        usage view below, and keeps your requests untouched should anonymous access ever
+        be limited. Up to 5 active keys; revoking is immediate.
+      </p>
+      <p className="text-[12px] text-neutral-500 leading-relaxed max-w-2xl mb-6 -mt-3">
+        Building something on Obsyd? Tell me:{' '}
+        <a href="mailto:obsyd.dev@pm.me" className="text-cyan-glow hover:underline">obsyd.dev@pm.me</a>
       </p>
 
       {freshKey && (

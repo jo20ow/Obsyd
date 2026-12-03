@@ -54,8 +54,8 @@ export default function DevDocsPage() {
       </h1>
       <p className="text-[14px] text-neutral-400 leading-relaxed max-w-2xl mb-6">
         A free, versioned public API over the canonical European power record — day-ahead prices,
-        load, generation mix, forecasts, cross-border flows and more for 38 bidding zones. No key,
-        no account, no registration.
+        load, generation mix, forecasts, cross-border flows and more for 38 bidding zones. No key
+        required — if you build on it, a free key is recommended.
       </p>
       <div className="flex flex-wrap gap-2 mb-14">
         {QUICK_LINKS.map((l) => (
@@ -76,8 +76,11 @@ export default function DevDocsPage() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-border border border-border rounded overflow-hidden mb-6">
           <SpecCell label="BASE URL">https://obsyd.dev/api/v1</SpecCell>
           <SpecCell label="AUTH">
-            none — fully public. Optional API keys (free account) identify your
-            requests and unlock a usage view: <a href="/account" className="text-cyan-glow hover:underline">/account</a>
+            none required. Building on Obsyd? Get a free key — 30 seconds, just an
+            email: <a href="/account" className="text-cyan-glow hover:underline">/account</a>. You get
+            a usage view, and keyed requests stay untouched should anonymous access ever
+            be limited. Or just say hello:{' '}
+            <a href="mailto:obsyd.dev@pm.me" className="text-cyan-glow hover:underline">obsyd.dev@pm.me</a>
           </SpecCell>
           <SpecCell label="RATE LIMIT">~120 req/min per IP</SpecCell>
         </div>

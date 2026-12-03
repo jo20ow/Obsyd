@@ -4,7 +4,22 @@ A pandas client for the [OBSYD](https://obsyd.dev) public data API — a free
 a free European power desk over the official European power record (ENTSO-E, Energy-Charts
 CC BY 4.0, GIE). 38 bidding zones, day-ahead prices at the market's real 15-minute
 resolution, load/residual load, generation mix, cross-border flows. Descriptive,
-not a forecast. AGPL-3.0. No API key.
+not a forecast. AGPL-3.0. No API key required.
+
+If you build something on Obsyd, a free key is recommended (30 seconds, just an
+email, at [obsyd.dev/account](https://obsyd.dev/account)) — you get a usage view,
+and keyed requests stay untouched should anonymous access ever be limited:
+
+```python
+import requests
+from obsyd import Obsyd
+
+s = requests.Session()
+s.headers["X-Api-Key"] = "obsyd_…"
+ob = Obsyd(session=s)
+```
+
+Building something on Obsyd? Tell me: obsyd.dev@pm.me.
 
 ## Install
 
