@@ -258,12 +258,17 @@ df = Obsyd().series("price.dayahead", "DE_LU", start="2024-01-01", resolution="d
 DataFrames with tz-aware UTC indexes, typed errors, built-in 429 backoff.
 Source + executable example notebooks: `clients/python/` in the repo.
 
-## API keys (optional)
+## API keys (recommended)
 
-The public API needs no key. Keys exist for users who want their requests
-**identified** — a per-key usage view (requests + data points served, daily) —
-and they are the hook for future higher-throughput tiers. Free account
-(magic-link login, no password), up to 5 active keys, revocation is immediate.
+The public API needs no key. **If you build something on Obsyd, please use one**
+— it is free and takes 30 seconds (magic-link login with your email, no
+password). What a key gives you:
+
+- a per-key usage view (requests + data points served, daily);
+- should anonymous access ever be limited, keyed requests stay untouched.
+
+Up to 5 active keys, revocation is immediate. Building something on Obsyd?
+Tell me: [obsyd.dev@pm.me](mailto:obsyd.dev@pm.me).
 
 Manage keys in the browser at [obsyd.dev/account](https://obsyd.dev/account),
 or over the API with your session cookie:
